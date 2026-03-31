@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Detection - Webcam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            max-width: 100%;
+            border: 2px solid #333;
+            border-radius: 5px;
+        }
+        .info {
+            margin-top: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Object Detection with Webcam</h1>
+        <p>This application detects faces and eyes in real-time using your webcam.</p>
+
+        <img src="{{ url_for('video_feed') }}" alt="Video Feed">
+
+        <div class="info">
+            <p><strong>Blue rectangles:</strong> Detected faces</p>
+            <p><strong>Green rectangles:</strong> Detected eyes</p>
+            <p>Refresh the page if the video doesn't load.</p>
+        </div>
+    </div>
+</body>
+</html>
