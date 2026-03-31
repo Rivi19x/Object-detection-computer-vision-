@@ -4,46 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Object Detection - Webcam</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin: 20px;
-            background-color: #f0f0f0;
-        }
-        h1 {
-            color: #333;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        img {
-            max-width: 100%;
-            border: 2px solid #333;
-            border-radius: 5px;
-        }
-        .info {
-            margin-top: 20px;
-            color: #666;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <div class="container">
-        <h1>Object Detection with Webcam</h1>
-        <p>This application detects faces and eyes in real-time using your webcam.</p>
+        <h1>Real-time Object Detection</h1>
+        <p class="description">Detect faces and eyes in real-time using your webcam with OpenCV</p>
 
-        <img src="{{ url_for('video_feed') }}" alt="Video Feed">
+        <div class="video-container">
+            <img src="{{ url_for('video_feed') }}" alt="Live Video Feed">
+        </div>
 
-        <div class="info">
-            <p><strong>Blue rectangles:</strong> Detected faces</p>
-            <p><strong>Green rectangles:</strong> Detected eyes</p>
-            <p>Refresh the page if the video doesn't load.</p>
+        <div class="legend">
+            <div class="legend-item">
+                <div class="color-box face-color"></div>
+                <span>Faces (Blue rectangles)</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box eye-color"></div>
+                <span>Eyes (Green rectangles)</span>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>How it works:</h3>
+            <p>This application uses Haar cascade classifiers to detect faces and eyes in real-time from your webcam feed. The detection runs continuously, drawing colored rectangles around detected objects.</p>
+            <p><strong>Note:</strong> Make sure your browser allows camera access. Refresh the page if the video doesn't appear.</p>
+        </div>
+
+        <div class="footer">
+            <p>Built with OpenCV and Flask</p>
         </div>
     </div>
 </body>
