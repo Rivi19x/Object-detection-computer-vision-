@@ -51,14 +51,15 @@ def generate_frames():
 def index():
     return render_template('index.html')
 
-@app.route('/video_feed')
-def video_feed():
-    return Response(generate_frames(), mimetype='multipart/x-mixed-replace; boundary=frame')
+@app.route('/health')
+def health():
+    return {'status': 'healthy', 'camera': cap is not None and cap.isOpened()}
 
-if __name__ == "__main__":
-    init_detectors()
-    if init_camera():
-        app.run(debug=True, host='0.0.0.0', port=5000)
-    else:
-        print("Failed to initialize camera")
+@app.errorhandler(404)
+def not_found(error):
+    return render_template('404.html'), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    return render_template('500.html'), 500
     main()
